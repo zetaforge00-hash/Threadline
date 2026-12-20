@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threadline · CT evidence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#152f31;font:16px/1.45 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:26px}
+header,.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #ccd6cf;padding-bottom:14px}
+h1,h2,p,figure{margin:0}h1{letter-spacing:-1.3px;font-size:27px}h2{font-size:23px;letter-spacing:-.6px}header span,small,.fine,figcaption{font-size:13px;color:#46605e}strong{font-variant-numeric:tabular-nums}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 16px}.metrics div{border-left:3px solid #118478;padding:0 12px}.metrics b{font-size:29px;display:block;letter-spacing:-1px}.metrics small{display:block}
+button,select{font:inherit;font-size:14px;border:1px solid #b7c4c1;padding:8px 11px;color:inherit;background:white;border-radius:6px;max-width:100%}button{cursor:pointer}button:hover{background:#e7efed}button:focus-visible,select:focus-visible{outline:3px solid #3971de}
+.controls{margin:18px 0 12px}section{background:#fff;border:1px solid #d5d9d3;border-radius:14px;padding:20px}.plots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:15px 0}
+.xy{position:relative;overflow:hidden;background:#111f23;aspect-ratio:1}.xy img,svg{width:100%;height:100%;position:absolute;inset:0}svg{pointer-events:none}
+.options{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:10px 0}.options label{cursor:pointer}.tag{background:#def0e8;color:#07604e;font-size:14px;font-weight:600;padding:6px 11px;border-radius:6px}.loss{background:#ffecde;color:#944510}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid img{display:block;width:100%;aspect-ratio:1}figcaption{margin:5px 0 0}table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #dbe1df;text-align:right;padding:8px}th:first-child,td:first-child{text-align:left}a{color:#07655a}footer{margin:18px 0;font-size:13px}details{margin-top:16px}summary{cursor:pointer}
+@media(max-width:720px){main{padding:13px}.metrics{grid-template-columns:1fr 1fr}.plots{grid-template-columns:1fr}section{padding:13px}.metrics b{font-size:24px}.controls{justify-content:start}h2{font-size:19px}}
+</style></head><body><main>
+<header><h1>Threadline</h1><span>VESUVIUS CHALLENGE &nbsp; / &nbsp; RESEARCH PREVIEW &nbsp; / &nbsp; DEC 2026</span></header>
+<div class="metrics"><div><b>59</b><small>validation patches · 5 scrolls</small></div><div><b>1.219 → 0.969</b><small>mean normal error in voxels</small></div><div><b>50 / 59</b><small>lower error than thin plate</small></div><div><b>83 → 56</b><small>vertices above 4 voxels · 1,711 total</small></div></div>
+<p>Hide 29 known points. Rebuild them from the edges of the gap and the CT scan. Compare each proposal with the withheld trace.</p>
+<div class="controls"><select id="pick" aria-label="Select a region"></select><div class="row"><button id="best">Biggest gain</button><button id="median">Median change</button><button id="worst">Biggest loss</button></div></div>
+<section><div class="row" aria-live="polite"><h2 id="name"></h2><span id="delta" class="tag"></span></div><p id="position" class="fine"></p>
+<div class="plots"><div>
+<div class="xy"><img id="xy" alt="CT cross section at the patch center"><svg viewBox="0 0 128 128" aria-hidden="true"><path id="trace" fill="none" stroke="#fff" stroke-width="1.3" stroke-dasharray="2 1.2"/><path id="plate" fill="none" stroke="#ffb624" stroke-width=".75"/><path id="threadline" fill="none" stroke="#14ffee" stroke-width=".56"/></svg></div>
+<div class="options"><label><input type="checkbox" checked data-k="trace">White · reference</label><label><input type="checkbox" checked data-k="plate">Gold · plate</label><label><input type="checkbox" checked data-k="threadline">Cyan · proposed</label></div>
+<p class="fine">XY slice through the center. Lines intersect the triangulated grids. Toggle overlays to see the underlying scan. A slice may miss part of the repaired area.</p>
+</div><div><div class="grid" id="renders"></div><p class="fine">CT sampled on each grid, with contrast adjusted separately. The withheld trace is an approximation. Visual sharpness alone cannot prove sheet identity.</p></div></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Method</th><th>Normal error (voxels)</th><th>Above 4</th></tr></thead><tbody id="body"></tbody></table></div>
+<details><summary>How to interpret this comparison</summary><p class="fine">Absolute error is projected onto the reference normal. Each value averages 29 hidden vertices. VC3D Inpaint is the upstream C++ routine run with defaults. The SciPy row is an independent approximation. No point with known coordinates was moved. A and B were used to select the weight. All other scrolls are validation. All examples here use deliberately masked intact patches. A natural gap may mark a tear or touching sheets.</p></details></section>
+<footer>CT data and traces from Angelotti et al., <a href="https://scrollprize.org/data">Vesuvius Challenge – CT Scans of Herculaneum Papyri</a>. Selected, resampled and plotted under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Research use only. No affiliation or endorsement.</footer>
+</main><script>
+const data=__RECORDS__,get=id=>document.getElementById(id),pick=get('pick'),diff=r=>r.methods.plate.norm-r.methods.threadline.norm;
+data.sort((a,b)=>b.split.localeCompare(a.split)||diff(b)-diff(a));
+const validation=data.filter(r=>r.split==='validation');
+data.forEach((r,i)=>pick.add(new Option(r.split+' · '+r.name+' · '+r.y+', '+r.x,i)));
+const labels={trace:'Withheld trace',harmonic:'Harmonic',plate:'Thin plate',threadline:'Threadline'};
+function show(i){
+ pick.selectedIndex=i;const r=data[i],v=diff(r);
+ get('name').textContent=r.name+' · row '+r.y+' / column '+r.x;
+ get('delta').textContent=Math.abs(v).toFixed(3)+' voxels '+(v>0?'better':'worse')+' than plate';
+ get('delta').className='tag'+(v>0?'':' loss');
+ get('position').textContent=r.split+' · '+r.id+' · z = '+r.z+' · level 1 chunk '+r.chunk.join('/');
+ get('xy').src='data:image/png;base64,'+r.xy;
+ for(const k of ['trace','plate','threadline'])get(k).setAttribute('d',r.methods[k].path);
+ get('renders').innerHTML=Object.keys(labels).map(k=>'<figure><img alt="'+labels[k]+' CT sample" src="data:image/png;base64,'+r.methods[k].texture+'"><figcaption>'+labels[k]+'</figcaption></figure>').join('');
+ get('body').innerHTML=['harmonic','native','geometry','plate','threadline'].map(k=>'<tr><td>'+(k==='native'?'VC3D Inpaint · native':labels[k]||'Spacing + straightness · SciPy')+'</td><td>'+(k==='geometry'||k==='native'?r[k]:r.methods[k].norm).toFixed(3)+'</td><td>'+r.over[k]+'</td></tr>').join('');
+}
+pick.onchange=()=>show(pick.selectedIndex);
+get('best').onclick=()=>show(0);get('worst').onclick=()=>show(validation.length-1);get('median').onclick=()=>show(Math.floor(validation.length/2));
+document.querySelectorAll('input').forEach(c=>c.onchange=()=>get(c.dataset.k).style.display=c.checked?'':'none');
+show(Math.floor(validation.length/2));
+</script></body></html>
+

@@ -1,0 +1,8 @@
+# Threadline | Evaluation protocol
+
+December 20, 2026. Internal analysis plan before looking at validation errors. No external preregistration.
+
+- Two development scans A and B. Compared tangency penalties 1, 4, 16, 64 and 256 on 24 discs. Freeze weight 1, Gaussian tensor smoothing 2.25 level-one cells, gradient smoothing 0.7, two updates, 10 voxel displacement cap and 0.015 ridge term. No training.
+- Evaluate once on D, E, H, I and J (PHerc0500P2, 0211, 0841, 0343 and 0009B). Use the same public 3D coordinate grids as the references. Use 12 patches per scroll if possible. Fixed candidate generator seeded with 20261 + ASCII letter code, 11 by 11 valid neighborhood, center within 38 voxels of a level-one chunk center on each axis, at least 410 voxels between chosen centers within a scan. Report any unavailable cases. This deliberately selects intact areas and limits network reads. Do not infer performance on natural tears.
+- Hide all 29 points of a radius-three disk before fitting a harmonic, discrete thin plate and CT-guided surface. The reference center is used to choose a CT chunk only. Score absolute displacement projected onto the reference unit normal in full-resolution voxels. Compare mean patch errors, paired win counts and counts over four voxels. Also report 3D Euclidean errors. The principal comparison is against the thin plate on all validation patches. Record scroll-specific failures. No claim that the reference is physically exact.
+- Natural gap examples, other shapes and sensitivity checks are exploratory. Assess identity of all known vertices separately. Do not use this experiment as evidence of improved ink legibility or prevention of sheet switches.

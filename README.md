@@ -1,0 +1,75 @@
+# Threadline
+
+**CPU-based proposals for small holes in papyrus surface meshes.** Reconstruct the missing vertices of a single TIFXYZ grid from its edge geometry and the local orientation of a micro-CT scan. The source mesh is never overwritten. This is an experimental research tool and all natural-gap proposals require human review.
+
+**On 59 held-out patches, mean normal error was 0.969 voxels for Threadline, 1.219 for thin-plate interpolation and 2.010 for the upstream VC3D Inpaint function.** An additional 45 irregular masks at new locations gave 1.365, 1.688 and 2.632 voxels respectively. Threadline gets CT data in addition to the mesh. Both tests hide known vertices. Neither establishes that a genuine tear should be filled.
+
+[Native comparison and reproduction](NATIVE.md) · [Download the offline viewer](https://github.com/zetaforge00-hash/Threadline/releases/download/v0.1.0/Review.html) · [Inspect the irregular cases](stress.csv)
+
+![Three CT slices through one natural gap before and after a suggested bridge. No verified reference is available.](natural-gap.png)
+
+Open **Review.html** directly for all 83 examples. No server or network is needed for the viewer. The white overlay is a withheld published trace, gold is the smooth baseline and cyan is the proposed surface. The full CT inputs remain in the public data repository. The viewer contains derived visualizations.
+
+## Evidence
+
+Mean absolute distance along the withheld surface normal, full-resolution voxels, lower is better. Disc radius three grid cells. The first two scrolls were used to choose the weight. The remaining five were evaluated using fixed settings.
+
+| Scroll | Patches | Harmonic | Thin plate | Threadline | Improved vs plate |
+|---|---:|---:|---:|---:|---:|
+| PHerc0139 Â· development | 12 | 2.342 | 0.974 | 0.787 | 8 |
+| PHerc0814 Â· development | 12 | 2.668 | 0.856 | 0.605 | 11 |
+| PHerc0500P2 | 12 | 1.299 | 0.863 | 0.688 | 10 |
+| PHerc0211 | 11 | 2.552 | 0.681 | 0.602 | 7 |
+| PHerc0841 | 12 | 4.408 | 1.471 | 1.192 | 11 |
+| PHerc0343 | 12 | 3.758 | 1.856 | 1.459 | 12 |
+| PHerc0009B | 12 | 1.871 | 1.180 | 0.872 | 10 |
+| **Validation** | **59** | **2.781** | **1.219** | **0.969** | **50** |
+
+There were 1,711 hidden validation vertices. Deviations greater than four voxels fell from 83 to 56 versus the thin plate. Mean 3D Euclidean error fell from 1.450 to 1.216. See disk.csv and protocol.md. Voxels differ in physical size by scan. Vertices within a patch are dependent, and the 59 patches share only five validation scrolls.
+
+**Follow-up checks.** A 7 Ã— 5 rectangle on the same validation sites gave 1.450 versus 1.159 normal error (box.csv). Rotating each CT block 90 degrees in XY with geometry fixed gave 1.219 and 88 errors above four (control.csv). This supports the importance of local alignment. These are not new independent samples. A separate fit to the [grid spacing and straightness objective](https://github.com/ScrollPrize/villa/blob/main/volume-cartographer/core/src/InpaintSurface.cpp) gave 2.021 voxels on the discs with 59/59 optimizer completions (geometry.csv). This uses SciPy Levenbergâ€“Marquardt with analytic derivatives and a harmonic seed. It is not a native VC3D or Ceres run.
+
+## Method
+
+1. Select a valid 11 Ã— 11 neighborhood. Replace its 29 central disc vertices with the invalid sentinel. Use only observed values for fitting.
+2. Solve a discrete thin-plate problem with squared row and column second differences and twice the mixed difference energy. Also solve a four-neighbor harmonic baseline.
+3. Estimate a structure tensor from the CT gradients. Sample its dominant direction midway along each mesh edge touching a missing vertex. Where the local direction is coherent and agrees with the patch normal, penalize the part of the edge that points through the sheet.
+4. Solve for a scalar displacement along the initial normal at each missing vertex, regularized by bending and a small ridge penalty. Recompute the field samples once. Limit displacements to ten full-resolution voxels. All given vertices stay fixed.
+5. For scoring only, calculate normals using the intact reference. The CT crop is chosen using the intact center before masking. Patches favor well-covered CT regions. No method receives hidden coordinates during fitting.
+
+The CT assumption is factor-two downsampling with a half-voxel center offset for level 1. Registration, mixed fibers and adjacent layers remain potential sources of error. A smaller error against a trace is not proof of readability or correct sheet identity. Do not bridge tears or missing material automatically. [Independent examples of dangerous holes](https://github.com/ScrollPrize/villa/issues/2144) explain why.
+
+## Reproduce
+
+Tested on Windows with Python 3.14.3. Use a fresh virtual environment with the pinned versions in requirements.txt. Run from this folder. The included sites.json and result files preserve the original experiment. Run in a copy to keep those files unchanged. Downloads use the public [S3 data](https://scrollprize.org/data), about 166 MiB for the 83 CT chunks plus meshes and metadata, about 90 MiB extra for stress.py, and optionally extra chunks for natural gaps. The default cache is ./cache. Set THREADLINE_CACHE to change it.
+
+    python -m pip install -r requirements.txt
+    python -m unittest -v
+    python sources.py
+    python evaluate.py
+    python evaluate.py --shape box
+    python compare.py
+    python stress.py
+    python validation.py
+    python control.py
+    python evidence.py
+    python build.py
+
+Each scan has up to twelve sites. sites.json records scan ID, mesh row and column, and ZYX chunk index. sources.py contains exact segment and volume identifiers. E has eleven qualifying sites. The public bucket can change. Compare input hashes with inputs.sha256 before relying on identical results. build.py checks the published sample count, win count and summary values. It will stop if the reproduction differs materially. The viewer portrays the original experiment.
+
+## Try one natural gap
+
+    python propose.py B 51 831 candidate-B
+    python inspect_gap.py candidate-B
+
+The command downloads missing public chunks and writes a fresh directory with x.tif, y.tif, z.tif, meta.json, a proposed.tif binary mask and review.json. Seed coordinates are zero based. The other source IDs from sources.py also work within these constraints. No existing directory is overwritten. The test case produced 39 candidate vertices. All 90,591 measured points were unchanged after reloading. Maximum movement from the thin plate was 1.031 voxels rounded up. Physical correctness has not been independently verified. Inspect the proposal across multiple adjacent CT slices before accepting any part.
+
+Only small enclosed components with a two-cell valid rim, limited CT bounds and basic geometric checks are supported. Rejection does not imply a true tear. Passing the checks does not prove that the proposal lies on the correct layer. The exporter is a research preview. The native baseline has been tested. Import of our exported surface in the full desktop application and independent user testing are pending.
+
+## Provenance
+
+Giorgio Angelotti, Stephen Parsons, Sean Johnson, Elian Rafael Dal PrÃ , Johannes Rudolph, Paul Tafforeau, Alessandro Mirone, Paul Henderson, Hendrik Schilling, Forrest McDonald, David Josey, Youssef Nader, C. Seth Parker, W. Brent Seales. **Vesuvius Challenge â€“ CT Scans of Herculaneum Papyri.** Vesuvius Challenge. [Dataset and citation](https://scrollprize.org/data).
+
+Derived data, visualizations and resampled CT panels respect [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) and any asset-specific terms. No rights in the source data are claimed. The research is independent. No endorsement by Scroll Prize is implied. Code, experiments and writing were prepared with OpenAI Codex assistance. Original code is licensed under MIT. The MIT license excludes third-party material, CT-derived previews, data and measurements. The raw CT inputs are fetched separately.
+
+[Open research problems](https://scrollprize.org/2026_open_problems) Â· [Existing work using overlapping surfaces](https://github.com/ScrollPrize/villa/pull/3008) Â· [Existing snapped labels](https://huggingface.co/datasets/SharpMeow/vesuvius-snapped-labels).
