@@ -2,6 +2,18 @@
 
 **CPU-based proposals for small holes in papyrus surface meshes.** Reconstruct the missing vertices of a single TIFXYZ grid from its edge geometry and the local orientation of a micro-CT scan. The source mesh is never overwritten. This is an experimental research tool and all natural-gap proposals require human review.
 
+**Independent tracers wanted.** [Download the blind review](https://github.com/zetaforge00-hash/Threadline/releases/download/v0.1.1/Blind-review.html) before reading the results. Open the file locally, compare nine gaps and export your judgments. You can reject every proposal or mark a case uncertain. The file sends no responses automatically.
+
+## Existing gaps in three scrolls
+
+Of 411 enclosed mesh gaps with 9 to 160 missing vertices, 81 had a second published trace that met the overlap criteria. Threadline was closer to that trace than VC3D Inpaint at 69 gaps and thin plate at 53. Mean absolute discrepancy was **1.656 voxels** for Threadline, **1.841** for thin plate and **3.419** for VC3D. Four proposals failed the geometry checks and remain in the raw results. Other traces can share errors. Independent human review is pending.
+
+[Methods, selection bias and failures](Threadline-audit/README.md) · [All 81 cases](Threadline-audit/real.csv) · [Largest gain and loss](Threadline-audit/comparison.png)
+
+![XY comparisons at one middle-ranked case per scroll. Dashed lines show a separate public trace.](Threadline-audit/three-scrolls.png)
+
+## Controlled tests on withheld vertices
+
 **On 59 held-out patches, mean normal error was 0.969 voxels for Threadline, 1.219 for thin-plate interpolation and 2.010 for the upstream VC3D Inpaint function.** An additional 45 irregular masks at new locations gave 1.365, 1.688 and 2.632 voxels respectively. Threadline gets CT data in addition to the mesh. Both tests hide known vertices. Neither establishes that a genuine tear should be filled.
 
 [Native comparison and reproduction](NATIVE.md) · [Download the offline viewer](https://github.com/zetaforge00-hash/Threadline/releases/download/v0.1.0/Review.html) · [Inspect the irregular cases](stress.csv)
@@ -16,8 +28,8 @@ Mean absolute distance along the withheld surface normal, full-resolution voxels
 
 | Scroll | Patches | Harmonic | Thin plate | Threadline | Improved vs plate |
 |---|---:|---:|---:|---:|---:|
-| PHerc0139 Â· development | 12 | 2.342 | 0.974 | 0.787 | 8 |
-| PHerc0814 Â· development | 12 | 2.668 | 0.856 | 0.605 | 11 |
+| PHerc0139 · development | 12 | 2.342 | 0.974 | 0.787 | 8 |
+| PHerc0814 · development | 12 | 2.668 | 0.856 | 0.605 | 11 |
 | PHerc0500P2 | 12 | 1.299 | 0.863 | 0.688 | 10 |
 | PHerc0211 | 11 | 2.552 | 0.681 | 0.602 | 7 |
 | PHerc0841 | 12 | 4.408 | 1.471 | 1.192 | 11 |
@@ -27,11 +39,11 @@ Mean absolute distance along the withheld surface normal, full-resolution voxels
 
 There were 1,711 hidden validation vertices. Deviations greater than four voxels fell from 83 to 56 versus the thin plate. Mean 3D Euclidean error fell from 1.450 to 1.216. See disk.csv and protocol.md. Voxels differ in physical size by scan. Vertices within a patch are dependent, and the 59 patches share only five validation scrolls.
 
-**Follow-up checks.** A 7 Ã— 5 rectangle on the same validation sites gave 1.450 versus 1.159 normal error (box.csv). Rotating each CT block 90 degrees in XY with geometry fixed gave 1.219 and 88 errors above four (control.csv). This supports the importance of local alignment. These are not new independent samples. A separate fit to the [grid spacing and straightness objective](https://github.com/ScrollPrize/villa/blob/main/volume-cartographer/core/src/InpaintSurface.cpp) gave 2.021 voxels on the discs with 59/59 optimizer completions (geometry.csv). This uses SciPy Levenbergâ€“Marquardt with analytic derivatives and a harmonic seed. It is not a native VC3D or Ceres run.
+**Follow-up checks.** A 7 × 5 rectangle on the same validation sites gave 1.450 versus 1.159 normal error (box.csv). Rotating each CT block 90 degrees in XY with geometry fixed gave 1.219 and 88 errors above four (control.csv). This supports the importance of local alignment. These are not new independent samples. A separate fit to the [grid spacing and straightness objective](https://github.com/ScrollPrize/villa/blob/main/volume-cartographer/core/src/InpaintSurface.cpp) gave 2.021 voxels on the discs with 59/59 optimizer completions (geometry.csv). This uses SciPy Levenberg–Marquardt with analytic derivatives and a harmonic seed. It is not a native VC3D or Ceres run.
 
 ## Method
 
-1. Select a valid 11 Ã— 11 neighborhood. Replace its 29 central disc vertices with the invalid sentinel. Use only observed values for fitting.
+1. Select a valid 11 × 11 neighborhood. Replace its 29 central disc vertices with the invalid sentinel. Use only observed values for fitting.
 2. Solve a discrete thin-plate problem with squared row and column second differences and twice the mixed difference energy. Also solve a four-neighbor harmonic baseline.
 3. Estimate a structure tensor from the CT gradients. Sample its dominant direction midway along each mesh edge touching a missing vertex. Where the local direction is coherent and agrees with the patch normal, penalize the part of the edge that points through the sheet.
 4. Solve for a scalar displacement along the initial normal at each missing vertex, regularized by bending and a small ridge penalty. Recompute the field samples once. Limit displacements to ten full-resolution voxels. All given vertices stay fixed.
@@ -68,8 +80,8 @@ Only small enclosed components with a two-cell valid rim, limited CT bounds and 
 
 ## Provenance
 
-Giorgio Angelotti, Stephen Parsons, Sean Johnson, Elian Rafael Dal PrÃ , Johannes Rudolph, Paul Tafforeau, Alessandro Mirone, Paul Henderson, Hendrik Schilling, Forrest McDonald, David Josey, Youssef Nader, C. Seth Parker, W. Brent Seales. **Vesuvius Challenge â€“ CT Scans of Herculaneum Papyri.** Vesuvius Challenge. [Dataset and citation](https://scrollprize.org/data).
+Giorgio Angelotti, Stephen Parsons, Sean Johnson, Elian Rafael Dal Prà, Johannes Rudolph, Paul Tafforeau, Alessandro Mirone, Paul Henderson, Hendrik Schilling, Forrest McDonald, David Josey, Youssef Nader, C. Seth Parker, W. Brent Seales. **Vesuvius Challenge – CT Scans of Herculaneum Papyri.** Vesuvius Challenge. [Dataset and citation](https://scrollprize.org/data).
 
 Derived data, visualizations and resampled CT panels respect [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) and any asset-specific terms. No rights in the source data are claimed. The research is independent. No endorsement by Scroll Prize is implied. Code, experiments and writing were prepared with OpenAI Codex assistance. Original code is licensed under MIT. The MIT license excludes third-party material, CT-derived previews, data and measurements. The raw CT inputs are fetched separately.
 
-[Open research problems](https://scrollprize.org/2026_open_problems) Â· [Existing work using overlapping surfaces](https://github.com/ScrollPrize/villa/pull/3008) Â· [Existing snapped labels](https://huggingface.co/datasets/SharpMeow/vesuvius-snapped-labels).
+[Open research problems](https://scrollprize.org/2026_open_problems) · [Existing work using overlapping surfaces](https://github.com/ScrollPrize/villa/pull/3008) · [Existing snapped labels](https://huggingface.co/datasets/SharpMeow/vesuvius-snapped-labels).

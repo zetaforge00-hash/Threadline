@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Threadline • Blind CT review</title>
+<style>
+*{box-sizing:border-box}body{max-width:1220px;margin:auto;background:#101c21;color:#f6f2e9;padding:22px;font:16px/1.42 system-ui}header,nav,.bar,footer{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header,footer{justify-content:space-between}small,footer,.hint{color:#aec0c4;font-size:14px}b, a{color:#8de4d4}h1{font:500 32px Georgia;margin:5px 0}button,select,textarea{font:inherit;color:inherit;background:#203239;border:1px solid #4f676f;border-radius:6px;padding:7px 12px}button,select,label{cursor:pointer}button:hover,.active{background:#93edda;color:#102328}nav{padding:12px 0}section{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}article{background:#1a2d33;border-radius:8px;padding:8px}canvas{width:100%;display:block;background:#0d171a}article strong{display:block;padding:0 4px 6px}article img{width:100%;height:128px;object-fit:contain;margin-top:7px;background:#0d171a}input[type=range]{width:260px;accent-color:#86e7d0}.bar{margin:9px 0}textarea{width:100%;margin:6px 0}footer{border-top:1px solid #385059;padding-top:12px;margin-top:12px}p{max-width:1030px;margin:8px 0}#save{border-color:#86e7d0}#status{font-size:14px}details{margin:8px 0}summary{cursor:pointer;color:#98dfd1}
+@media(max-width:690px){section{gap:3px}article{padding:2px}body{padding:9px}article img{height:85px}h1{font-size:25px}button{font-size:14px}.bar{gap:6px}}
+</style>
+<header><div><b>THREADLINE &nbsp; / &nbsp; BLIND REVIEW</b><h1>Does the repair stay on one sheet?</h1></div><div><span id="status"></span> &nbsp; <button id="save">Export JSON</button></div></header>
+<p class="hint">Three proposals for each existing mesh gap, in random order. Inspect the same XY slices in all three columns. Only endorse a repair if the layer is traceable through depth. A gap may need to stay open.</p>
+<nav><button id="prev">←</button><select id="pick" aria-label="Case"></select><button id="next">→</button><span id="meta"></span></nav>
+<div class="bar"><label>XY slice &nbsp;<input type="range" min="0" id="z"></label><span id="depth"></span><label><input id="original" type="checkbox" checked> <b>Original rim</b></label><label style="color:#ffc062"><input id="repair" type="checkbox" checked> Proposed triangles</label></div>
+<section id="panels"></section>
+<div class="hint">Top • CT cross-section with surface intersections. Bottom • CT sampled along each proposed surface with its rim, in mesh coordinates.</div>
+<details><summary>Review guide and limitations</summary><p>Move the slice slider, then toggle the amber lines off to check the scan alone. Amber includes any triangle touching a missing vertex. Cyan indicates intact triangles. The same contrast window applies across methods within a case. Surface samples use linear interpolation of level 1 data. Black borders may surround a non-square image. Inspect on a large screen. If the methods look equivalent, choose a tie. If evidence is insufficient, choose uncertain. The methods are shuffled independently for each case. These are experimental outputs, including potentially unsafe repairs.</p><p>Export your judgments before closing. This file makes no network requests and does not send your answers. Avoid personal information in the notes. Share the exported file separately with the researcher only if you wish.</p></details>
+<div class="bar" id="votes"><strong>Best supported</strong></div>
+<textarea id="note" rows="2" placeholder="Optional evidence, e.g. the z position of a layer switch" aria-label="Evidence"></textarea>
+<div class="bar"><button id="advance">Next unreviewed →</button><button id="clear">Clear this judgment</button><span class="hint">Export before closing. Responses stay in memory.</span></div>
+<footer><span>Angelotti et al. · <a href="https://scrollprize.org/data">Vesuvius Challenge CT scans</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> · Derived views</span><span>Packet __CODE__</span></footer>
+<script>
+const cards=__CARDS__, packet='__CODE__', el=s=>document.getElementById(s), names=['A','B','C'], choices=[...names,'Tie','Leave open','Uncertain'];
+let j=0,seq=0; const answers=cards.map(c=>({id:c.id,choice:null,note:''}));
+for(let i=0;i<cards.length;i++)el('pick').add(new Option('Case '+(i+1)+' / '+cards.length,i));
+for(const n of names)el('panels').insertAdjacentHTML('beforeend','<article><strong>'+n+'</strong><canvas id="c'+n+'" width="660" height="540"></canvas><img alt="CT on surface '+n+'" id="u'+n+'"></article>');
+function mark(){el('status').textContent=answers.filter(x=>x.choice).length+' / '+cards.length+' reviewed';for(const b of el('votes').querySelectorAll('button')){let on=b.textContent===answers[j].choice;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)}}
+for(const c of choices){const b=document.createElement('button');b.textContent=c;b.onclick=()=>{answers[j].choice=c;mark()};el('votes').append(b)}
+function paint(){
+ const token=++seq,c=cards[j],f=c.frames[+el('z').value];el('depth').textContent='z = '+f.z;
+ const im=new Image();im.onload=()=>{if(token!==seq)return;names.forEach((n,i)=>{
+ const ctx=el('c'+n).getContext('2d'),scale=Math.min(660/im.width,540/im.height);
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,660,540);ctx.translate((660-im.width*scale)/2,(540-im.height*scale)/2);ctx.scale(scale,scale);ctx.drawImage(im,0,0);ctx.lineCap='round';ctx.lineWidth=3/scale;
+ for(const [x,y,u,v,miss] of f.lines[i]){if(!el(miss?'repair':'original').checked)continue;ctx.strokeStyle=miss?'#ffb542':'#40ffea';ctx.beginPath();ctx.moveTo(x+.5,y+.5);ctx.lineTo(u+.5,v+.5);ctx.stroke()}})};im.src='data:image/png;base64,'+f.img}
+function go(k){j=(k+cards.length)%cards.length;const c=cards[j];el('pick').value=j;el('meta').textContent=c.scan+'  ·  '+c.n+' missing vertices  ·  XY near '+c.xy.join(', ');el('z').max=c.frames.length-1;el('z').value=Math.floor(c.frames.length/2);el('note').value=answers[j].note;names.forEach((n,i)=>el('u'+n).src='data:image/png;base64,'+c.uv[i]);paint();mark()}
+el('pick').onchange=e=>go(+e.target.value);el('prev').onclick=()=>go(j-1);el('next').onclick=()=>go(j+1);
+el('note').oninput=e=>answers[j].note=e.target.value;el('clear').onclick=()=>{answers[j].choice=null;mark()};
+el('advance').onclick=()=>{for(let i=1;i<=cards.length;i++)if(!answers[(j+i)%cards.length].choice)return go(j+i);el('save').focus()};
+for(const id of ['z','original','repair'])el(id).oninput=paint;
+el('save').onclick=()=>{const a=document.createElement('a');a.download='review-'+packet+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({packet,answers},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+go(0)
+</script></html>
