@@ -1,3 +1,4 @@
 # Preserve the byte hashes of the locked protocol, scorer and replay files.
 Guard/** -text
 Review-tools/Relay/** -text
+Review-tools/Span/** -text

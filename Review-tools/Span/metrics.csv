@@ -1,0 +1,133 @@
+grid,model,links,definition,reviews,different,same,unknown,new_vs_relay,lost_vs_relay,hard,all_different
+main,Relay,85545,primary,1375,110,872,393,0,0,8,262
+main,Relay,85545,equal hits,1370,110,871,389,0,0,8,262
+main,Relay,85545,0.5%,428,48,296,84,0,0,1,262
+main,Relay,85545,1%,855,79,554,222,0,0,4,262
+main,Relay,85545,2%,1711,117,1066,528,0,0,8,262
+main,Relay,85545,5%,4277,168,2517,1592,0,0,9,262
+main,Span,85545,primary,1375,116,868,391,10,4,13,262
+main,Span,85545,equal hits,1260,110,798,352,12,3,12,262
+main,Span,85545,0.5%,428,46,302,80,4,6,1,262
+main,Span,85545,1%,855,78,561,216,5,6,4,262
+main,Span,85545,2%,1711,122,1065,524,7,2,13,262
+main,Span,85545,5%,4277,170,2550,1557,5,3,13,262
+main,Bounded,85545,primary,1375,111,863,401,3,2,8,262
+main,Bounded,85545,equal hits,1345,110,846,389,6,2,8,262
+main,Bounded,85545,0.5%,428,52,292,84,4,0,1,262
+main,Bounded,85545,1%,855,80,553,222,2,1,3,262
+main,Bounded,85545,2%,1711,117,1065,529,1,1,8,262
+main,Bounded,85545,5%,4277,166,2507,1604,0,2,9,262
+transfer,Relay,51498,primary,828,42,550,236,0,0,,170
+transfer,Relay,51498,equal hits,763,42,505,216,0,0,,170
+transfer,Relay,51498,0.5%,257,19,179,59,0,0,,170
+transfer,Relay,51498,1%,515,31,355,129,0,0,,170
+transfer,Relay,51498,2%,1030,49,682,299,0,0,,170
+transfer,Relay,51498,5%,2575,103,1539,933,0,0,,170
+transfer,Span,51498,primary,828,48,545,235,6,0,,170
+transfer,Span,51498,equal hits,744,42,495,207,5,3,,170
+transfer,Span,51498,0.5%,257,17,183,57,2,4,,170
+transfer,Span,51498,1%,515,29,354,132,0,2,,170
+transfer,Span,51498,2%,1030,53,676,301,5,1,,170
+transfer,Span,51498,5%,2575,98,1587,890,3,8,,170
+transfer,Bounded,51498,primary,828,45,545,238,3,0,,170
+transfer,Bounded,51498,equal hits,746,42,490,214,2,0,,170
+transfer,Bounded,51498,0.5%,257,18,180,59,0,1,,170
+transfer,Bounded,51498,1%,515,30,351,134,0,1,,170
+transfer,Bounded,51498,2%,1030,52,671,307,3,0,,170
+transfer,Bounded,51498,5%,2575,99,1534,942,0,4,,170
+other,Relay,4641,primary,75,19,37,19,0,0,,69
+other,Relay,4641,equal hits,75,19,37,19,0,0,,69
+other,Relay,4641,0.5%,23,10,7,6,0,0,,69
+other,Relay,4641,1%,46,14,22,10,0,0,,69
+other,Relay,4641,2%,93,20,48,25,0,0,,69
+other,Relay,4641,5%,232,36,134,62,0,0,,69
+other,Span,4641,primary,75,18,38,19,0,1,,69
+other,Span,4641,equal hits,80,19,40,21,0,0,,69
+other,Span,4641,0.5%,23,9,9,5,0,1,,69
+other,Span,4641,1%,46,16,20,10,2,0,,69
+other,Span,4641,2%,93,22,48,23,2,0,,69
+other,Span,4641,5%,232,35,136,61,1,2,,69
+other,Bounded,4641,primary,75,19,37,19,0,0,,69
+other,Bounded,4641,equal hits,74,19,36,19,1,0,,69
+other,Bounded,4641,0.5%,23,10,8,5,0,0,,69
+other,Bounded,4641,1%,46,14,22,10,0,0,,69
+other,Bounded,4641,2%,93,20,48,25,0,0,,69
+other,Bounded,4641,5%,232,36,135,61,0,0,,69
+cal,Relay,15982,primary,257,26,185,46,0,0,,66
+cal,Relay,15982,equal hits,249,26,181,42,0,0,,66
+cal,Relay,15982,0.5%,80,7,62,11,0,0,,66
+cal,Relay,15982,1%,160,16,119,25,0,0,,66
+cal,Relay,15982,2%,320,29,232,59,0,0,,66
+cal,Relay,15982,5%,799,50,547,202,0,0,,66
+cal,Span,15982,primary,257,24,187,46,0,2,,66
+cal,Span,15982,equal hits,290,26,213,51,0,1,,66
+cal,Span,15982,0.5%,80,9,61,10,2,0,,66
+cal,Span,15982,1%,160,16,115,29,1,1,,66
+cal,Span,15982,2%,320,29,230,61,1,1,,66
+cal,Span,15982,5%,799,47,572,180,0,3,,66
+cal,Bounded,15982,primary,257,26,184,47,0,0,,66
+cal,Bounded,15982,equal hits,249,26,178,45,0,0,,66
+cal,Bounded,15982,0.5%,80,9,60,11,2,0,,66
+cal,Bounded,15982,1%,160,17,114,29,1,0,,66
+cal,Bounded,15982,2%,320,31,226,63,2,0,,66
+cal,Bounded,15982,5%,799,50,549,200,0,0,,66
+locked,Relay,24224,primary,389,32,247,110,0,0,,105
+locked,Relay,24224,equal hits,381,32,243,106,0,0,,105
+locked,Relay,24224,0.5%,121,13,85,23,0,0,,105
+locked,Relay,24224,1%,242,24,159,59,0,0,,105
+locked,Relay,24224,2%,484,37,306,141,0,0,,105
+locked,Relay,24224,5%,1211,58,743,410,0,0,,105
+locked,Span,24224,primary,389,31,247,111,2,3,,105
+locked,Span,24224,equal hits,409,32,261,116,2,4,,105
+locked,Span,24224,0.5%,121,13,84,24,2,2,,105
+locked,Span,24224,1%,242,21,156,65,0,3,,105
+locked,Span,24224,2%,484,38,301,145,3,2,,105
+locked,Span,24224,5%,1211,62,738,411,5,1,,105
+locked,Bounded,24224,primary,389,32,247,110,0,0,,105
+locked,Bounded,24224,equal hits,382,32,244,106,0,0,,105
+locked,Bounded,24224,0.5%,121,13,86,22,1,1,,105
+locked,Bounded,24224,1%,242,23,160,59,0,1,,105
+locked,Bounded,24224,2%,484,37,302,145,1,1,,105
+locked,Bounded,24224,5%,1211,60,736,415,2,0,,105
+locked,Saddle,24224,primary,389,32,249,108,2,2,,105
+locked,Saddle,24224,equal hits,371,32,239,100,3,2,,105
+locked,Saddle,24224,0.5%,121,12,84,25,1,2,,105
+locked,Saddle,24224,1%,242,23,163,56,1,2,,105
+locked,Saddle,24224,2%,484,36,312,136,1,2,,105
+locked,Saddle,24224,5%,1211,59,749,403,1,0,,105
+locked,Passage,24224,primary,389,32,249,108,1,1,,105
+locked,Passage,24224,equal hits,374,32,240,102,2,1,,105
+locked,Passage,24224,0.5%,121,12,82,27,0,1,,105
+locked,Passage,24224,1%,242,24,160,58,2,2,,105
+locked,Passage,24224,2%,484,36,310,138,1,2,,105
+locked,Passage,24224,5%,1211,59,755,397,1,0,,105
+second,Relay,6254,primary,101,3,80,18,0,0,,18
+second,Relay,6254,equal hits,88,3,71,14,0,0,,18
+second,Relay,6254,0.5%,31,1,29,1,0,0,,18
+second,Relay,6254,1%,63,1,51,11,0,0,,18
+second,Relay,6254,2%,125,4,94,27,0,0,,18
+second,Relay,6254,5%,313,12,202,99,0,0,,18
+second,Span,6254,primary,101,3,77,21,1,1,,18
+second,Span,6254,equal hits,96,3,74,19,1,1,,18
+second,Span,6254,0.5%,31,1,27,3,0,0,,18
+second,Span,6254,1%,63,1,49,13,0,0,,18
+second,Span,6254,2%,125,6,94,25,2,0,,18
+second,Span,6254,5%,313,12,206,95,0,0,,18
+second,Bounded,6254,primary,101,3,78,20,0,0,,18
+second,Bounded,6254,equal hits,95,3,74,18,0,0,,18
+second,Bounded,6254,0.5%,31,1,28,2,0,0,,18
+second,Bounded,6254,1%,63,1,51,11,0,0,,18
+second,Bounded,6254,2%,125,6,91,28,2,0,,18
+second,Bounded,6254,5%,313,12,203,98,0,0,,18
+second,Saddle,6254,primary,101,3,80,18,0,0,,18
+second,Saddle,6254,equal hits,79,3,64,12,2,0,,18
+second,Saddle,6254,0.5%,31,1,27,3,0,0,,18
+second,Saddle,6254,1%,63,1,54,8,0,0,,18
+second,Saddle,6254,2%,125,5,92,28,1,0,,18
+second,Saddle,6254,5%,313,12,203,98,0,0,,18
+second,Passage,6254,primary,101,3,82,16,0,0,,18
+second,Passage,6254,equal hits,84,3,68,13,2,0,,18
+second,Passage,6254,0.5%,31,1,28,2,0,0,,18
+second,Passage,6254,1%,63,1,52,10,0,0,,18
+second,Passage,6254,2%,125,5,94,26,1,0,,18
+second,Passage,6254,5%,313,12,203,98,0,0,,18

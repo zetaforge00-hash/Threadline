@@ -1,0 +1,5 @@
+# Span transfer plan
+
+Fix one rule before accessing the reference IDs for this comparison. Compare Relay and Span at round(24,224 × 1,375 / 85,545) = 389 reviews. Also show Saddle, Passage and sensitivity at 0.5%, 1%, 2% and 5%. Evaluate gains, displaced disagreements, matches and unresolved labels. Compare cost to reach Relay's hit count. A decline is a failed transfer result and will remain in the report.
+
+Select one additional mesh per CT region by maximum eligible count in the cached collection, using ascending mesh index to break ties. Exclude all 11 meshes in the last transfer study. Exclude from evaluation any midpoint within five voxels of the original links, the seven-mesh comparison or the entire 11-mesh grid. Score complete local neighborhoods before filtering. Use all 41 available evaluation regions, including regions without known changes. The annotation maps and underlying CT were used in earlier studies. These are additional mesh rankings on the same scroll. No new physical scroll or independent reader is involved.

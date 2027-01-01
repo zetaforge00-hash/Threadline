@@ -1,5 +1,11 @@
 # Review queues for possible sheet jumps
 
+## January 1 follow-up
+
+[Span study and limitations](Span/README.md) · [Download the five-order desk](https://github.com/zetaforge00-hash/Threadline/raw/refs/heads/main/Review-tools/Span/Desk.html) · [All comparison budgets](Span/metrics.csv)
+
+Span raised the hard-case count from eight to 13 of 16 on the original grid. It also improved the earlier 11-mesh comparison. Both datasets informed selection. On two additional mesh groups it lost one detection and tied, respectively. Use these alternatives experimentally. The desk still starts with Saddle.
+
 [Open the review desk study](Relay/README.md) · [Grouping test](test_cards.py)
 
 Use [Saddle](https://github.com/zetaforge00-hash/Threadline/releases/download/v0.2.0/threadline-saddle-v0.2.0.zip) first and [Passage](https://github.com/zetaforge00-hash/Threadline/releases/download/v0.2.0/threadline-passage-v0.2.0.zip) for optional extra reviews. Both rank existing links. A candidate surface and CT are required. Inference can run without an annotation map. Training used labels in other regions. Neither tool generates a surface from raw CT.
