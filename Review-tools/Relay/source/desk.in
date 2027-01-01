@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Threadline · Review desk</title><style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 4vw;max-width:1240px;background:#f5f3eb;color:#173d38;font:16px/1.5 system-ui}
+header,nav,.line,.tools,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{letter-spacing:.13em;font-size:13px;font-weight:bold;border-bottom:1px solid #97aea3;padding-bottom:14px}h1{font:normal clamp(25px,4vw,40px)/1.1 Georgia;margin:17px 0 12px}
+button,select,input{border:1px solid #a9bab3;border-radius:6px;background:white;color:#163934;font:inherit;padding:7px 11px}input[type=number]{width:85px}
+button,select{cursor:pointer}button:disabled{opacity:.45}button:hover:enabled{border-color:#096657}
+button[aria-pressed=true],#save{background:#14665b;color:white;border-color:#14665b}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:15px;margin:14px auto}
+article{background:white;border:1px solid #bcc9c2;border-radius:10px;padding:13px;min-width:0}
+article .line{margin-bottom:8px}canvas{display:block;width:100%;background:#081b1b}
+article .tools{margin-top:10px;justify-content:flex-start}article button{font-size:14px;padding:6px 9px}
+small,p,footer{font-size:14px;color:#48635d}footer{padding-top:10px;border-top:1px solid #afc2b6}a{color:#075e4f}
+@media(max-width:600px){body{padding:14px}button,select,input{padding:6px;font-size:14px}.tools{gap:6px}article{padding:9px}}
+</style>
+<header><span>THREADLINE &nbsp;/&nbsp; REVIEW DESK</span><span id="progress"></span></header>
+<nav><h1 id="heading"></h1><select id="method" aria-label="Review order"></select></nav>
+<div class="line"><div class="tools"><button id="prev" aria-label="Previous">←</button><label>Card <input type="number" min="1" id="jump"></label><span id="of"></span><button id="next" aria-label="Next">→</button><button id="todo">Next unfinished</button></div><button id="save">Export CSV</button></div>
+<p>Each link touches the vertex above. Brackets mark its endpoints in five parallel CT sections. The center section is larger. Assess each link separately. Leave it undecided when the sheet is unclear.</p>
+<div id="cards"></div><footer><span id="note" aria-live="polite"></span><small>Marks are local to this tab. Export before closing.</small></footer>
+<p>Preview only. No geometry changes. Shared links keep their marks across orders. The CSV contains the current order only, including undecided links. No reference answers are shown.</p>
+<small>Sample CT views derived from EduceLab-Scrolls, copyright EduceLab / University of Kentucky. Resampled sections. <a href="DATA.md">Attribution and terms</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></small>
+<script>
+const [sets,images]=@@DESK@@,$=id=>document.getElementById(id),decisions=new Map(),options=['Continuous','Possible jump','Uncertain','Clear']
+for(const name of Object.keys(sets))$('method').add(new Option(name,name))
+let page=0
+const active=()=>sets[$('method').value]
+function paint(c,key){
+ c.width=1060;c.height=448
+ const ctx=c.getContext('2d'),raw=atob(images[key]),tmp=document.createElement('canvas')
+ tmp.width=25;tmp.height=21
+ const t=tmp.getContext('2d'),im=t.createImageData(25,21)
+ ctx.imageSmoothingEnabled=false
+ for(let k=0;k<5;k++){
+   for(let i=0;i<525;i++){let a=raw.charCodeAt(k*525+i);im.data.set([a,a,a,255],i*4)}
+   t.putImageData(im,0,0)
+   const z=k===2?20:10,x=[8,8,280,802,802][k],y=[8,230,14,8,230][k]
+   ctx.drawImage(tmp,x,y,25*z,21*z)
+   ctx.lineWidth=3
+   for(let j of [4,20]){
+    ctx.strokeStyle=j===4?'#49e7df':'#ffbf59';ctx.beginPath()
+    const u=x+(j+.5)*z,v=y+10.5*z
+    for(let a of [-1,1]){ctx.moveTo(u,v+a*.65*z);ctx.lineTo(u,v+a*2.2*z)}
+    ctx.stroke()
+   }
+ }
+}
+function progress(){
+ const rows=active().flatMap(x=>x[2]),n=rows.filter(x=>decisions.has(x[0])).length
+ $('progress').textContent=n+' / '+rows.length+' LINKS MARKED'
+ $('note').textContent=rows.length-n+' remaining'
+}
+function show(i){
+ const list=active()
+ page=Math.max(0,Math.min(i,list.length-1))
+ const [r,c,links]=list[page]
+ $('heading').textContent='Row '+r+' · Column '+c
+ $('jump').value=page+1;$('jump').max=list.length;$('of').textContent='of '+list.length
+ $('prev').disabled=page===0;$('next').disabled=page===list.length-1
+ $('cards').replaceChildren()
+ for(const [key,row,col,a] of links){
+    const item=document.createElement('article')
+    item.innerHTML='<div class="line"><b></b><small></small></div><canvas></canvas><div class="tools"></div>'
+    item.querySelector('b').textContent='Row '+row+' · Column '+col+(a?' →':' ↓')
+    item.querySelector('small').textContent='Link '+key
+    paint(item.querySelector('canvas'),key)
+    const buttons=item.querySelector('.tools')
+    for(const title of options){
+      const btn=document.createElement('button');btn.textContent=title
+      btn.setAttribute('aria-pressed',String(decisions.get(key)===title))
+      btn.onclick=()=>{
+        if(title==='Clear')decisions.delete(key);else decisions.set(key,title)
+        for(const b of buttons.children)b.setAttribute('aria-pressed',String(b.textContent===decisions.get(key)))
+        progress()
+      }
+      buttons.append(btn)
+    }
+    $('cards').append(item)
+ }
+ progress()
+}
+$('method').onchange=()=>show(0);$('jump').onchange=()=>show(Math.floor(Number($('jump').value)||1)-1)
+$('prev').onclick=()=>show(page-1);$('next').onclick=()=>show(page+1)
+$('todo').onclick=()=>{const list=active();for(let j=1;j<=list.length;j++){const i=(page+j)%list.length;if(list[i][2].some(x=>!decisions.has(x[0])))return show(i)}$('note').textContent='All links marked. Export your decisions.'}
+$('save').onclick=()=>{
+ const method=$('method').value
+ const csv=['ordering,card,index,row,column,horizontal,decision']
+ active().forEach((x,i)=>x[2].forEach(row=>csv.push([method,i+1,...row,decisions.get(row[0])||'Undecided'].join(','))))
+ const url=URL.createObjectURL(new Blob([csv.join('\r\n')+'\r\n'],{type:'text/csv'}))
+ const a=document.createElement('a');a.href=url;a.download='Threadline-'+method+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+show(0)
+</script></html>

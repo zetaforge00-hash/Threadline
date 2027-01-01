@@ -50,6 +50,14 @@ python -B Guard/source/build.py "input.tifxyz" "matching.zarr/1" "new-review.htm
 
 [The full library](https://github.com/zetaforge00-hash/Threadline/releases/download/v0.2.0/threadline-guard-v0.2.0.zip) covers six papyri. Prebuilt workbooks apply additional vetoes using second-scan evidence where available. The table uses only the locked first-scan decisions. Some sources were familiar from earlier studies, and independent human verification remains open.
 
+### Offline review desk
+
+[Download the desk](https://github.com/zetaforge00-hash/Threadline/raw/refs/heads/main/Review-tools/Relay/Desk.html) · [Study and instructions](Review-tools/Relay/README.md) · [Four benchmarks](Review-tools/Relay/metrics.csv)
+
+Open **Desk.html** locally to compare CT strips around each shared vertex and export decisions. The default Saddle queue groups all 1,375 flagged links into **738 cards**. Each link still needs a decision. Grouping changes navigation only.
+
+Relay, an experimental alternative, caught eight of 16 difficult disagreements on the original grid, one more than Passage. In a separate 51,498-link comparison across 11 meshes on the same scroll, it found 42 disagreements in 828 reviews versus 43 for Passage. We kept Saddle as the default. The transfer sample uses previously studied CT regions. [Source data and reuse](DATA.md)
+
 ### How to investigate possible sheet jumps
 
 [Review tools](Review-tools/README.md) rank suspect links using a candidate mesh and CT at inference. The label sensitivity study explains why a one-voxel shift can reverse the reference judgment. The ranking experiments leave the original geometry unchanged.

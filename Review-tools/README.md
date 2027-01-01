@@ -1,5 +1,7 @@
 # Review queues for possible sheet jumps
 
+[Open the review desk study](Relay/README.md) · [Grouping test](test_cards.py)
+
 Use [Saddle](https://github.com/zetaforge00-hash/Threadline/releases/download/v0.2.0/threadline-saddle-v0.2.0.zip) first and [Passage](https://github.com/zetaforge00-hash/Threadline/releases/download/v0.2.0/threadline-passage-v0.2.0.zip) for optional extra reviews. Both rank existing links. A candidate surface and CT are required. Inference can run without an annotation map. Training used labels in other regions. Neither tool generates a surface from raw CT.
 
 ## What the counts measure

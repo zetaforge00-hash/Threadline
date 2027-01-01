@@ -1,0 +1,73 @@
+sample,ordering,links,budget_type,reviews,disagreements,matches,unknown,new_vs_passage,displaced_vs_passage
+cal,Saddle,15982,primary,257,24,190,43,0,0
+cal,Saddle,15982,same hits,230,24,168,38,0,0
+cal,Saddle,15982,0.5%,80,7,64,9,0,17
+cal,Saddle,15982,1%,160,16,123,21,0,8
+cal,Saddle,15982,2%,320,27,235,58,3,0
+cal,Saddle,15982,5%,799,47,561,191,23,0
+cal,Passage,15982,primary,257,24,189,44,0,0
+cal,Passage,15982,same hits,238,24,176,38,0,0
+cal,Passage,15982,0.5%,80,8,64,8,0,16
+cal,Passage,15982,1%,160,17,120,23,0,7
+cal,Passage,15982,2%,320,27,235,58,3,0
+cal,Passage,15982,5%,799,47,562,190,23,0
+cal,Relay,15982,primary,257,26,185,46,2,0
+cal,Relay,15982,same hits,225,24,163,38,1,1
+cal,Relay,15982,0.5%,80,7,62,11,0,17
+cal,Relay,15982,1%,160,16,119,25,0,8
+cal,Relay,15982,2%,320,29,232,59,5,0
+cal,Relay,15982,5%,799,50,547,202,26,0
+main,Saddle,85545,primary,1375,109,874,392,2,2
+main,Saddle,85545,same hits,1366,109,871,386,2,2
+main,Saddle,85545,0.5%,428,47,286,95,0,62
+main,Saddle,85545,1%,855,77,550,228,0,32
+main,Saddle,85545,2%,1711,117,1071,523,9,1
+main,Saddle,85545,5%,4277,169,2563,1545,61,1
+main,Passage,85545,primary,1375,109,873,393,0,0
+main,Passage,85545,same hits,1372,109,872,391,0,0
+main,Passage,85545,0.5%,428,48,289,91,0,61
+main,Passage,85545,1%,855,78,543,234,0,31
+main,Passage,85545,2%,1711,117,1071,523,8,0
+main,Passage,85545,5%,4277,169,2552,1556,60,0
+main,Relay,85545,primary,1375,110,872,393,4,3
+main,Relay,85545,same hits,1365,109,869,387,4,4
+main,Relay,85545,0.5%,428,48,296,84,0,61
+main,Relay,85545,1%,855,79,554,222,0,30
+main,Relay,85545,2%,1711,117,1066,528,8,0
+main,Relay,85545,5%,4277,168,2517,1592,59,0
+other,Saddle,4641,primary,75,18,39,18,0,0
+other,Saddle,4641,same hits,54,18,26,10,0,0
+other,Saddle,4641,0.5%,23,9,8,6,0,9
+other,Saddle,4641,1%,46,16,22,8,0,2
+other,Saddle,4641,2%,93,22,47,24,4,0
+other,Saddle,4641,5%,232,39,136,57,21,0
+other,Passage,4641,primary,75,18,39,18,0,0
+other,Passage,4641,same hits,52,18,25,9,0,0
+other,Passage,4641,0.5%,23,10,7,6,0,8
+other,Passage,4641,1%,46,15,23,8,0,3
+other,Passage,4641,2%,93,22,49,22,4,0
+other,Passage,4641,5%,232,38,134,60,20,0
+other,Relay,4641,primary,75,19,37,19,1,0
+other,Relay,4641,same hits,55,18,25,12,0,0
+other,Relay,4641,0.5%,23,10,7,6,0,8
+other,Relay,4641,1%,46,14,22,10,0,4
+other,Relay,4641,2%,93,20,48,25,2,0
+other,Relay,4641,5%,232,36,134,62,18,0
+transfer,Saddle,51498,primary,828,43,553,232,0,0
+transfer,Saddle,51498,same hits,785,43,524,218,0,0
+transfer,Saddle,51498,0.5%,257,18,177,62,0,25
+transfer,Saddle,51498,1%,515,32,350,133,0,11
+transfer,Saddle,51498,2%,1030,50,686,294,7,0
+transfer,Saddle,51498,5%,2575,105,1558,912,62,0
+transfer,Passage,51498,primary,828,43,553,232,0,0
+transfer,Passage,51498,same hits,823,43,549,231,0,0
+transfer,Passage,51498,0.5%,257,18,180,59,0,25
+transfer,Passage,51498,1%,515,32,349,134,0,11
+transfer,Passage,51498,2%,1030,49,689,292,6,0
+transfer,Passage,51498,5%,2575,103,1556,916,60,0
+transfer,Relay,51498,primary,828,42,550,236,0,1
+transfer,Relay,51498,same hits,835,43,555,237,0,0
+transfer,Relay,51498,0.5%,257,19,179,59,0,24
+transfer,Relay,51498,1%,515,31,355,129,0,12
+transfer,Relay,51498,2%,1030,49,682,299,6,0
+transfer,Relay,51498,5%,2575,103,1539,933,60,0
