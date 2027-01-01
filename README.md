@@ -4,7 +4,13 @@
 
 ## Guard · leave unsupported areas open
 
-[Download the offline example](https://github.com/zetaforge00-hash/Threadline/releases/download/v0.2.0/Guard-B36.html) · [Full release](https://github.com/zetaforge00-hash/Threadline/releases/tag/v0.2.0) · [Replay the test](Guard/README.md) · [All 17 studies](STUDIES.md)
+[Download the seven-case viewer · 1.9 MB](https://github.com/zetaforge00-hash/Threadline/releases/download/v0.2.0/Compare.html) · [View static comparisons](Guard/gallery/README.md)
+
+Open **Compare.html** locally. Switch between VC3D Inpaint, thin plate and Threadline. In the right panel, switch between the first-scan rule and the later review copy. Try J03-07 to see where the first scan missed all seven warnings.
+
+![B36-01 development example. The continuous proposal on the left crosses a low-signal area. Guard withholds the dark red area on the right.](Guard/gallery/B36-01-original.png)
+
+[Download the editable example](https://github.com/zetaforge00-hash/Threadline/releases/download/v0.2.0/Guard-B36.html) · [Full release](https://github.com/zetaforge00-hash/Threadline/releases/tag/v0.2.0) · [Replay the test](Guard/README.md) · [All 17 studies](STUDIES.md)
 
 Open **Guard-B36.html** locally in Chrome or Edge. Start at **B36-01** on PHerc0814. Compare the original proposal with the red regions that Guard leaves open, then move through successive CT slices. Guard withholds 105 of 150 proposals in this development example, including all 29 warnings from the second acquisition. The example helped shape the method. It is outside the test below.
 

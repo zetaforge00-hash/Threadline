@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Threadline · Seven gaps</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px max(3vw,16px);max-width:1440px;background:#f6f5ee;color:#103833;font:16px/1.48 system-ui,sans-serif}
+nav,.line,.controls,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{font-weight:700;font-size:12px;letter-spacing:.12em;border-bottom:1px solid #a5bab0;padding-bottom:10px}
+h1{font:normal clamp(32px,4vw,52px)/1.05 Georgia,serif;margin:18px 0 7px}
+#kind{margin:0 0 14px;color:#40675c}select,button{font:inherit;color:inherit;background:white;border:1px solid #859e93;padding:8px 10px;border-radius:5px;max-width:100%}
+button{cursor:pointer}button:disabled{opacity:.45}.controls{justify-content:start;gap:6px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+article{background:#0e332e;color:white;border-radius:9px;padding:10px}article select{color:#103833;font-size:15px}
+article .line{margin:0 0 9px;min-height:42px}canvas{display:block;background:#071a18;width:100%;margin-top:5px}
+.bar{padding:12px 0}input[type=range]{accent-color:#127366;flex:1;min-width:100px}input[type=checkbox]{accent-color:#127366}
+#position{font-weight:500}#summary{font-weight:600;padding:9px 14px;background:#e0ebe2;border-left:4px solid #237066;margin:0 0 12px}
+p{max-width:92ch}small,details{font-size:14px;color:#405d55}summary{cursor:pointer}a{color:#145b54}
+@media(max-width:730px){.pair{grid-template-columns:1fr}.controls{width:100%}.controls select{max-width:68%}nav{font-size:10px}article .line{gap:5px}body{padding-top:12px}}
+</style>
+<nav><span>THREADLINE &nbsp; / &nbsp; GUARD</span><span id="position"></span></nav>
+<div class="line"><div><h1 id="heading"></h1><p id="kind"></p></div>
+<div class="controls"><button id="prev" aria-label="Previous case">←</button><select id="gap" aria-label="Case"></select><button id="next" aria-label="Next case">→</button></div></div>
+<div id="summary" aria-live="polite"></div>
+<div class="pair" id="panels">
+<article><div class="line"><select id="method" aria-label="Full proposal"><option value="original">Threadline before</option><option value="vc3d">VC3D Inpaint</option><option value="plate">Thin plate</option></select><span>Full proposal</span></div><canvas class="xy" width="960" height="376"></canvas><canvas class="uv" width="960" height="320"></canvas></article>
+<article><div class="line"><select id="phase" aria-label="Guard decision"><option value="first">Guard · first scan</option><option value="final">Guard · after rescan</option></select><span id="kept"></span></div><canvas class="xy" width="960" height="376"></canvas><canvas class="uv" width="960" height="320"></canvas></article>
+</div>
+<div class="bar"><label for="depth">XY slice</label><input type="range" id="depth" min="0" step="1"><output id="z"></output><label><input id="trace" type="checkbox" checked> Trace</label></div>
+<small>Top shows the same CT section. Bottom shows the flattened surface. Cyan marks measured mesh, amber marks proposals and dark red marks withheld cells. The white line locates the slice.</small>
+<p id="note"></p>
+<details><summary>How were these seven examples chosen?</summary>
+<p>B36-01 informed development. Each of three papyri contributes its middle case by fraction retained and its largest residual warning count from the 291 scored gaps. Ties use the gap ID. For even counts we use the upper middle case. A warning means a local CT peak below the fifth percentile of the measured rim on a registered second scan. Low signal alone cannot establish whether a proposal is on the correct sheet.</p>
+<p>Read-only local viewer. Derived CT views from Angelotti et al., Vesuvius Challenge – CT Scans of Herculaneum Papyri. Cropped, resampled and overlaid with proposed geometry. <a href="https://github.com/zetaforge00-hash/Threadline/blob/v0.2.0/DATA.md">Credits and reuse</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p></details>
+<script>
+const cards=@@CARDS@@,$=id=>document.getElementById(id)
+let index=0,seq=0
+for(const [i,c] of cards.entries()){
+ c.final=c.flags
+ $('gap').add(new Option(c.key+' · '+c.scan,i))
+}
+function show(){
+ const c=cards[index],first=$('phase').value==='first'
+ c.flags=first?c.first:c.final
+ const kept=c.flags.filter(x=>x===0).length
+ const initial=c.first.filter(x=>x===0).length
+ const weak=c.weak.filter(Boolean).length
+ const residual=c.weak.filter((w,i)=>w&&!c.first[i]).length
+ $('kept').textContent=kept+' of '+c.slots.length+' retained'
+ $('summary').textContent='First scan retained '+initial+' of '+c.slots.length+' points. '+residual+' of '+weak+' rescan warnings remained.'
+ $('note').textContent=first?'The right panel uses the locked first-scan rule. Switch to “after rescan” to see whether the separate acquisition led to further exclusions.':'The second scan helped remove '+(initial-kept)+' additional points, including any that lost their connection. This view uses the test evidence and cannot be scored as a new prediction.'
+ draw()
+}
+function select(i){
+ index=i
+ const c=cards[i]
+ $('gap').value=i
+ $('prev').disabled=i===0
+ $('next').disabled=i===cards.length-1
+ $('position').textContent='CASE '+(i+1)+' / '+cards.length
+ $('heading').textContent=c.key+' · '+c.scan
+ $('kind').textContent=c.label
+ $('depth').max=c.depth.length-1
+ $('depth').value=Math.floor(c.depth.length/2)
+ show()
+}
+@@DRAW@@
+$('prev').onclick=()=>select(index-1)
+$('next').onclick=()=>select(index+1)
+$('gap').onchange=()=>select(+$('gap').value)
+$('trace').onchange=$('method').onchange=$('depth').oninput=draw
+$('phase').onchange=show
+select(0)
+</script></html>
