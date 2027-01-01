@@ -1,5 +1,11 @@
 # Review queues for possible sheet jumps
 
+## January 1 bend comparison
+
+[Contour study](Contour/README.md) · [Download the offline desk](https://github.com/zetaforge00-hash/Threadline/raw/refs/heads/main/Review-tools/Contour/Desk.html) · [All review budgets](Contour/metrics.csv)
+
+Contour brings 14 of 16 difficult links into the original review queue. At 720 cards it finds as many known disagreements as Span in 27 fewer link checks. It trails on the earlier 11 meshes when card capacity is held constant. The new six meshes have no known disagreements. The diagonal stress test uses artificial links. Keep Contour experimental.
+
 ## January 1 follow-up
 
 [Span study and limitations](Span/README.md) · [Download the five-order desk](https://github.com/zetaforge00-hash/Threadline/raw/refs/heads/main/Review-tools/Span/Desk.html) · [All comparison budgets](Span/metrics.csv)

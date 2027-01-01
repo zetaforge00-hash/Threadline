@@ -1,0 +1,12 @@
+{
+  "time": "2027-01-01T21:58:15.604791+00:00",
+  "files": {
+    "additional.npz": "47e3097389a22c000bbe056aaf689fd8d5da48be7f292746da4252b352787bee",
+    "diagonals.npz": "e5663d9b38af4498b574e3d0bfc76541174fa2a9d51cc5eb43c397e83ee8bb49",
+    "Plan.md": "f5f73c9284537df2503e0216133d534a60c2121bf1296bb144fc301aa5227e8b",
+    "sample.py": "d5d54d7158c5b0c5348b893cd54012f4e65caf0aa244059d0b969aca7eb48b7e",
+    "freeze.py": "fdc8716e05b7c62ff45efb77975bc25e5ff8d50a3b6e9c99dbb1d644f1615e56",
+    "contour.py": "c1fd7c8e957abf62986c139119655738f6ec663d01ebefeff33f6fd70701325f",
+    "diagonals-sample.py": "d3a9c1a89f747fe872e74a11434a33d8aab047e97195f5218a113b6850735e98"
+  }
+}

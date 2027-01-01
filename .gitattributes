@@ -2,3 +2,4 @@
 Guard/** -text
 Review-tools/Relay/** -text
 Review-tools/Span/** -text
+Review-tools/Contour/** -text
