@@ -1,0 +1,72 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Threadline Guard · Review</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f7f6ef;color:#163831;max-width:1440px;padding:24px 3%;font:15px/1.45 system-ui,sans-serif}h1,h2{font:normal 36px/1.08 Georgia,serif;margin:6px 0 8px}h2{font-size:23px}.row,nav,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:9px;justify-content:space-between}.tools{justify-content:start}nav,.tag{font:bold 12px/1.6 Consolas,monospace;letter-spacing:1px;text-transform:uppercase}select,button{font:inherit;color:inherit;background:white;border:1px solid #b3c7ba;padding:9px 12px;border-radius:6px;max-width:100%}button{cursor:pointer}button:hover{border-color:#027962}.action{color:white;background:#17644e}button:disabled{background:#e1e6e1;cursor:default;color:#63766e}p{margin:6px 0}header{margin:16px 0}input{accent-color:#17644e}.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}.pair>div{background:#10342f;color:white;padding:10px;border-radius:8px;min-width:0}.pair select{padding:5px 10px;color:#163831}canvas{display:block;width:100%;height:auto;background:#081a19;margin-top:8px}.xy{aspect-ratio:2.55}.uv{aspect-ratio:3}.bar{padding:10px 0}#depth{flex:1;min-width:85px}footer{padding-top:14px}small{color:#48645b}details{padding:12px 0}#msg{border-left:4px solid #c69a57;background:#eee6d6;padding:10px;font-size:14px;margin:12px 0}#info{overflow-wrap:anywhere}#z{font-variant-numeric:tabular-nums}summary{cursor:pointer}a{color:inherit}#label{font-size:14px}#state{font-weight:600}.key{border-left:10px solid;padding-left:5px}
+@media(max-width:710px){.pair{grid-template-columns:1fr}h1{font-size:30px}.row{gap:6px}body{padding:14px 3%}button,select{font-size:14px;padding:8px}#depth{max-width:45vw}.pair>div{padding:7px}}
+</style>
+<nav><span>Threadline Guard / Local review</span><span id=scan></span></nav>
+<header class=row><div><h1 id=heading></h1><span id=label></span></div><div class=tools><button id=prev>←</button><select id=gap aria-label="Gap"></select><button id=next>→</button></div></header>
+<div class="pair" id=panels>
+<div><div class=row><select id=method aria-label="Compare with"><option value=original>Threadline before</option><option value=plate>Thin plate</option></select><span>Full proposal</span></div><canvas class=xy width=960 height=376></canvas><canvas class=uv width=960 height=320></canvas></div>
+<div><div class=row><h2>Guard</h2><span id=kept></span></div><canvas class=xy width=960 height=376></canvas><canvas class=uv width=960 height=320></canvas></div></div>
+<div class="row bar"><label for=depth>XY section</label><input type=range id=depth min=0 step=1><output id=z></output><label><input id=trace type=checkbox checked> Overlay</label></div>
+<div class=tools><span class=key style="border-color:#1cbaba">Measured</span><span class=key style="border-color:#f3ae3b">Proposed</span><span class=key style="border-color:#653431">Withheld cells</span><span>Top shows CT in XY. Bottom shows the flattened surface.</span></div>
+<p id=msg></p>
+<div class=row><div class=tools><button id=include class=action>Include retained points</button><button id=omit>Leave open</button><button id=reset>Clear</button><span id=state></span></div><button id=export class=action disabled>Export selected mesh</button></div>
+<footer><div class=row><b id=count></b><span id=result role=status>Nothing is preselected. Check the surface before including it.</span></div>
+<details><summary>Source, limits and skipped gaps</summary><p id=info></p><p>Each guarded triangle requires all four vertices of its grid cell. Dark red cells stay open. Empty space can reflect a tear or a tracing failure. This tool cannot distinguish the two or guarantee layer identity. Unselected positions stay missing. Review decisions last only in this tab. The ZIP contains XYZ coordinates, metadata, a proposed-point mask and a decision log. Retain your original mesh and its other channels separately.</p><div id=skips></div></details></footer>
+<script>
+const data=@@DATA@@,cards=data.cards,$=id=>document.getElementById(id),choices=cards.map(c=>c.allowed?'Pending':'Open');
+let index=0,seq=0;
+$('scan').textContent=data.scan;$('info').textContent=data.segment+' · Source SHA-256 '+data.sha256;
+$('skips').textContent=data.skipped.map(r=>'Row '+r.row+', col '+r.col+' · '+r.reason).join(' / ')||'No additional skipped cases';
+if(cards[0].grid.vc3d)$('method').add(new Option('VC3D Inpaint','vc3d'));
+function update(){
+ const c=cards[index];let n=0;cards.forEach((item,i)=>{if(choices[i]==='Include')n+=item.n;$('gap').options[i].textContent=item.key+' · '+choices[i]});
+ $('count').textContent=n.toLocaleString()+' points selected in '+choices.filter(v=>v==='Include').length+' gaps';$('export').disabled=!n;
+ $('include').disabled=$('omit').disabled=$('reset').disabled=!c.allowed;$('state').textContent=choices[index];
+ $('prev').disabled=index===0;$('next').disabled=index===cards.length-1
+}
+function select(j){
+ index=j;const c=cards[j];$('gap').value=j;
+ $('heading').textContent=c.key+' · '+(c.total-c.n)+' withheld';
+ $('label').textContent='Row '+c.row+' · Column '+c.col+' · '+c.total+' original proposals';
+ $('kept').textContent=c.hold?'Export blocked':c.n+' for review';
+ $('depth').max=c.depth.length-1;$('depth').value=Math.floor(c.depth.length/2);
+ const reasons=['weak point','weak edge','edge length','face orientation','unattached','invalid rim','rescan veto'].map((v,k)=>[v,c.flags.filter(f=>f&(1<<k)).length]).filter(a=>a[1]).map(a=>a[1]+' '+a[0]).join(' · ');
+ $('msg').textContent=(c.hold?c.hold+' ':'')+(reasons?reasons+'. Reasons can overlap. ':'All points passed. ')+(c.note||'Inspect the result before export.');
+ update();draw()
+}
+async function draw(){
+ const ticket=++seq,c=cards[index],d=+$('depth').value,z=c.depth[d],method=$('method').value;
+ $('z').textContent='z '+z+' · '+(d+1)+'/'+c.depth.length;
+ const images=await Promise.all([c.slices[d],c.textures[method],c.textures.original].map(async src=>{let im=new Image();im.src='data:image/png;base64,'+src;await im.decode();return im}));
+ if(ticket!==seq)return;
+ const [rows,cols]=c.shape,flag=new Map(c.slots.map((s,i)=>[s,c.flags[i]]));
+ [...$('panels').children].forEach((panel,k)=>{
+  const g=c.grid[k?'original':method];
+  function paint(name,img){const el=panel.querySelector(name),ctx=el.getContext('2d'),s=Math.min(el.width/img.width,el.height/img.height),x=(el.width-s*img.width)/2,y=(el.height-s*img.height)/2;ctx.clearRect(0,0,el.width,el.height);ctx.drawImage(img,x,y,img.width*s,img.height*s);return {ctx,x,y,s}}
+  const xy=paint('.xy',images[0]),uv=paint('.uv',images[k+1]);
+  function line(area,a,b,color,size){const {ctx,x,y,s}=area;ctx.beginPath();ctx.moveTo(x+s*a[0],y+s*a[1]);ctx.lineTo(x+s*b[0],y+s*b[1]);ctx.strokeStyle=color;ctx.lineWidth=size;ctx.stroke()}
+  function tri(ids){
+   if(!$('trace').checked)return;
+   const hits=[];
+   for(let j=0;j<3;j++){
+    const i=ids[j],l=ids[(j+1)%3],p=g[i],q=g[l];if((p[2]<z)===(q[2]<z))continue;
+    const t=(z-p[2])/(q[2]-p[2]);hits.push([[0,1].map(a=>(p[a]+t*(q[a]-p[a])-c.origin[a])/2+.5),[14*(i%cols+t*(l%cols-i%cols)),14*(Math.floor(i/cols)+t*(Math.floor(l/cols)-Math.floor(i/cols)))]])
+   }
+   if(hits.length===2){line(xy,hits[0][0],hits[1][0],ids.some(v=>flag.has(v))?'#ffb846':'#39ece8',3.5);line(uv,hits[0][1],hits[1][1],'#ffffffe0',1.6)}
+  }
+  for(let r=0;r<rows-1;r++)for(let x=0;x<cols-1;x++){
+   const i=r*cols+x,v=[i,i+1,i+cols+1,i+cols];
+   if(k&&v.some(j=>flag.get(j))){uv.ctx.fillStyle='#572f31';uv.ctx.fillRect(uv.x+x*14*uv.s,uv.y+r*14*uv.s,14*uv.s+.7,14*uv.s+.7);continue}
+   tri([v[0],v[1],v[2]]);tri([v[0],v[2],v[3]])
+  }
+ });document.body.dataset.ready=index+'-'+method+'-'+d;
+}
+for(let i=0;i<cards.length;i++)$('gap').add(new Option(cards[i].key,i));
+$('prev').onclick=()=>select(index-1);$('next').onclick=()=>select(index+1);$('gap').onchange=()=>select(+$('gap').value);
+$('trace').onchange=$('method').onchange=$('depth').oninput=draw;
+for(const [id,label] of [['include','Include'],['omit','Leave open'],['reset','Pending']])$(id).onclick=()=>{if(cards[index].allowed){choices[index]=label;update();$('result').textContent='Export to save your choices locally.'}};
+@@EXPORT@@
+select(0);
+</script></html>

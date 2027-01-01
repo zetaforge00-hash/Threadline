@@ -2,6 +2,54 @@
 
 **CPU-based proposals for small holes in papyrus surface meshes.** Reconstruct the missing vertices of a single TIFXYZ grid from its edge geometry and the local orientation of a micro-CT scan. The source mesh is never overwritten. This is an experimental research tool and all natural-gap proposals require human review.
 
+## Guard · leave unsupported areas open
+
+[Download the offline example](https://github.com/zetaforge00-hash/Threadline/releases/download/v0.2.0/Guard-B36.html) · [Full release](https://github.com/zetaforge00-hash/Threadline/releases/tag/v0.2.0) · [Replay the test](Guard/README.md) · [All 17 studies](STUDIES.md)
+
+Open **Guard-B36.html** locally in Chrome or Edge. Start at **B36-01** on PHerc0814. Compare the original proposal with the red regions that Guard leaves open, then move through successive CT slices. Guard withholds 105 of 150 proposals in this development example, including all 29 warnings from the second acquisition. The example helped shape the method. It is outside the test below.
+
+Guard checks the CT signal at each proposed point and along incident edges. It rejects implausible shapes and disconnected quads. A reviewer can accept part of a gap and export a separate TIFXYZ copy. **The rule never moves a retained point.**
+
+### Test on existing gaps in three papyri
+
+The first-scan decisions were locked before scoring with a registered second scan. Of 367 geometry-qualified gaps, 75 had already been explored. One of the remaining 292 had an unusable second scan and was blocked. The other 291 came from 33 meshes. A warning means that even the local peak on the second scan falls below the fifth percentile of the measured rim. This test measures signal support. It cannot establish which sheet a point belongs to.
+
+| Rule | Points retained | Weak on second scan | Weak share of retained | Fully / partly / never filled |
+|---|---:|---:|---:|---:|
+| Original | 14,591 | 1,301 | 8.92% | 291 / 0 / 0 |
+| Point check alone | 13,260 | 403 | 3.04% | 41 / 250 / 0 |
+| **Guard** | **7,805** | **80** | **1.02%** | **7 / 278 / 6** |
+| Require every point to pass | 234 | 0 | 0% | 7 / 0 / 284 |
+
+Guard withheld 1,221 of 1,301 warnings at the cost of withholding 5,565 other points. Keeping the same count at random within each gap would leave about 543 warnings in expectation. **53 of 285 gaps with retained points still had a warning.** The largest residual was J03-07 with seven of 75 retained points flagged. Review is essential.
+
+[Protocol](Guard/Protocol.md) · [All gaps](Guard/results.csv) · [Per-scroll results](Guard/summary.csv) · [Residuals](Guard/residuals.py) · [Code and data credits](DATA.md)
+
+### Reproduce from this checkout
+
+Use Python with the dependencies listed below in a fresh environment. The replay verifies the locked masks, rule and protocol against saved hashes and recalculates the signal counts from saved probes. It requires no scan download.
+
+~~~sh
+python -m pip install -r Guard/source/requirements.txt
+python -B Guard/source/test_guard.py
+python -B Guard/source/replay.py
+python -B Guard/residuals.py
+~~~
+
+To use a local mesh, run the command below with a new output path. Use an unmasked TIFXYZ grid at scale 0.05 with positive float32 XYZ triples and missing triples set to −1. The matching volume must be registered, half-resolution, C-order uint8 Zarr v2 with 128³ chunks. [Full input requirements](Guard/README.md).
+
+~~~sh
+python -B Guard/source/build.py "input.tifxyz" "matching.zarr/1" "new-review.html" --scan "volume ID"
+~~~
+
+[The full library](https://github.com/zetaforge00-hash/Threadline/releases/download/v0.2.0/threadline-guard-v0.2.0.zip) covers six papyri. Prebuilt workbooks apply additional vetoes using second-scan evidence where available. The table uses only the locked first-scan decisions. Some sources were familiar from earlier studies, and independent human verification remains open.
+
+### How to investigate possible sheet jumps
+
+[Review tools](Review-tools/README.md) rank suspect links using a candidate mesh and CT at inference. The label sensitivity study explains why a one-voxel shift can reverse the reference judgment. The ranking experiments leave the original geometry unchanged.
+
+## Earlier blind review
+
 **Independent tracers wanted.** [Download the blind review](https://github.com/zetaforge00-hash/Threadline/releases/download/v0.1.1/Blind-review.html) before reading the results. Open the file locally, compare nine gaps and export your judgments. You can reject every proposal or mark a case uncertain. The file sends no responses automatically.
 
 ## Existing gaps in three scrolls
@@ -79,6 +127,8 @@ The command downloads missing public chunks and writes a fresh directory with x.
 Only small enclosed components with a two-cell valid rim, limited CT bounds and basic geometric checks are supported. Rejection does not imply a true tear. Passing the checks does not prove that the proposal lies on the correct layer. The exporter is a research preview. The native baseline has been tested. Import of our exported surface in the full desktop application and independent user testing are pending.
 
 ## Provenance
+
+[Data sources, EduceLab-Scrolls citation and terms of reuse](DATA.md)
 
 Giorgio Angelotti, Stephen Parsons, Sean Johnson, Elian Rafael Dal Prà, Johannes Rudolph, Paul Tafforeau, Alessandro Mirone, Paul Henderson, Hendrik Schilling, Forrest McDonald, David Josey, Youssef Nader, C. Seth Parker, W. Brent Seales. **Vesuvius Challenge – CT Scans of Herculaneum Papyri.** Vesuvius Challenge. [Dataset and citation](https://scrollprize.org/data).
 

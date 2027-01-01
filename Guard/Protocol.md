@@ -1,0 +1,11 @@
+# Guard evaluation plan
+
+This is a local follow-up on the earlier Threadline Rescan study. Freeze the code and first-scan decisions before measuring the remaining raw CT point responses. Model predictions on some of these regions were seen earlier, and scans, meshes, and possibly CT blocks overlap. Never use the second acquisition or m7 to choose points for export.
+
+The main group contains all 292 selectable gaps not used in the first 40 exploratory or 35 follow-up raw CT measurements. All 367 selectable proposals come from real mesh omissions on three damaged papyri. The cause of each omission is unknown. The 39 geometry failures and five incomplete CT crops stay closed to export.
+
+Keep original coordinates and the previous float32 proposals. First withhold every proposed point with a 33-probe intensity peak below the local fifth percentile on the observed rim. Test internal edges and their quarter, midpoint and three-quarter positions against that same cutoff. Withhold incident proposed vertices for weak edge support or out-of-range edge length (8 to 34 original voxels). Require valid quads connected by shared edges to a measured quad. Reject inverted or sharply bent quad faces using the smooth baseline for orientation. A stricter option leaves an entire gap open if any point is withheld. A passing test only means eligible for a separate review copy.
+
+Use level 2 of the registered second acquisition with the same 33-probe grid and separate local fifth-percentile threshold. Compare the withheld and retained populations, point coverage, whole-gap coverage, how many weak points remain, and how many other points were withheld. Include the earlier point-only policy. Report by scroll as well as pooled, and compare to a fixed-seed equal-count random exclusion within each gap using its exact expected weak count. Include sensitivity with equal weight per source mesh and uncertainty resampling meshes within each scroll. Compare the three original methods against m7 on identical retained positions, without refitting. A low signal is a caution flag, not proof of a void. Never use an unmeasurable case as a successful repair.
+
+Survey other public PHerc prefixes for usable data and check transfer separately. Exclude incompatible coordinate systems and record limits. Any external tests are exploratory and distinct from the main group.
